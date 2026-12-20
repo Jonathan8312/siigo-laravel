@@ -1,0 +1,39 @@
+# Changelog
+
+Todos los cambios relevantes de este paquete se documentan en este archivo.
+
+El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el
+proyecto se adhiere a [Versionado Semántico](https://semver.org/lang/es/).
+
+## [0.1.1] - 2026-12-20
+
+Versión de compatibilidad total con `0.1.0`: no requiere cambios en tu código.
+Actualiza con `composer update jonathan8312/siigo-laravel`.
+
+### Añadido
+
+- `InvoiceItem` admite items de obsequio mediante los parámetros opcionales
+  `taxBase` y `taxpayer`, que se envían a Siigo como `tax_base` y `taxpayer`.
+- Enum `InvoiceTaxpayer` (`Company` / `Customer`) para indicar quién asume el
+  impuesto cuando el precio del item es 0. Ver `docs/invoices.md`.
+
+### Corregido
+
+- `IdempotencyKey` aceptaba por error claves con un salto de línea final
+  (por ejemplo `"order1001\n"`). Ahora se rechazan en el SDK con
+  `InvalidArgumentException`, en vez de recibir `invalid_idempotency_key` desde
+  la API de Siigo.
+
+### Pruebas
+
+- Nuevas pruebas de casos límite para la validación de claves de idempotencia
+  y corrección de un `assertSame` siempre verdadero en `CatalogCacheTest` que
+  hacía fallar PHPStan en el CI.
+
+## [0.1.0]
+
+Primera versión publicada: autenticación, facturas, notas crédito, clientes,
+productos, recibos de pago y catálogos con caché por compañía.
+
+[0.1.1]: https://github.com/Jonathan8312/siigo-laravel/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/Jonathan8312/siigo-laravel/releases/tag/v0.1.0
