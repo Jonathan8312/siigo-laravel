@@ -19,7 +19,8 @@ use Jonathan8312\Siigo\Http\Client;
  */
 final class IdempotencyKey
 {
-    private const PATTERN = '/^[A-Za-z0-9]{1,30}$/';
+    // `\z` instead of `$`: `$` also matches before a trailing newline.
+    private const PATTERN = '/^[A-Za-z0-9]{1,30}\z/';
 
     public static function assertValid(string $key): void
     {
