@@ -348,6 +348,12 @@ This package is intentionally **just an SDK**. It does not:
 Your application remains responsible for its own domain logic; this package is responsible for
 communicating correctly and safely with Siigo.
 
+## Changelog
+
+Notable changes for each release are listed in [CHANGELOG.md](CHANGELOG.md). The package follows
+[Semantic Versioning](https://semver.org/); while it is on `0.x`, a minor bump (`0.1` → `0.2`)
+may contain breaking changes, so pin your constraint accordingly (for example `^0.1`).
+
 ## Contributing
 
 This package is built module by module, strictly against Siigo's documented behavior and
