@@ -19,11 +19,12 @@ final class CatalogCacheTest extends TestCase
         $resolve = function () use (&$calls): string {
             $calls++;
 
-            return 'value';
+            return uniqid('value-', true);
         };
 
-        $this->assertSame('value', $cache->remember('key-1', $resolve));
-        $this->assertSame('value', $cache->remember('key-1', $resolve));
+        $first = $cache->remember('key-1', $resolve);
+
+        $this->assertSame($first, $cache->remember('key-1', $resolve));
 
         $this->assertSame(1, $calls);
     }
