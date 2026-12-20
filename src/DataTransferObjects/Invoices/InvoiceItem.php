@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Jonathan8312\Siigo\DataTransferObjects\Invoices;
 
+use Jonathan8312\Siigo\Enums\InvoiceTaxpayer;
+
 /**
  * A line item sent when creating/updating an invoice. `discount` is a
  * plain number here — whether Siigo interprets it as a percentage or
@@ -11,6 +13,10 @@ namespace Jonathan8312\Siigo\DataTransferObjects\Invoices;
  * (`Catalogs\DocumentType::$discountType`). `warehouse` is a plain id.
  * Siigo returns both enriched/expanded on the response — see
  * {@see InvoiceItemDetails}.
+ *
+ * `taxBase` and `taxpayer` are required together when `price` is `0`
+ * — a gift/obsequio line — to state the item's real value for DIAN
+ * purposes and who bears its VAT.
  */
 final class InvoiceItem
 {
@@ -25,6 +31,8 @@ final class InvoiceItem
         public readonly ?float $discount = null,
         public readonly ?int $warehouse = null,
         public readonly array $taxes = [],
+        public readonly ?float $taxBase = null,
+        public readonly ?InvoiceTaxpayer $taxpayer = null,
     ) {}
 
     /**
@@ -40,6 +48,8 @@ final class InvoiceItem
             'discount' => $this->discount,
             'warehouse' => $this->warehouse,
             'taxes' => array_map(static fn (ItemTaxRef $tax): array => $tax->toArray(), $this->taxes),
+            'tax_base' => $this->taxBase,
+            'taxpayer' => $this->taxpayer?->value,
         ], static fn (mixed $value): bool => $value !== null && $value !== []);
     }
 }

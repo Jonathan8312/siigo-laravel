@@ -59,6 +59,23 @@ $invoice = $invoices->create(new InvoiceData(
 There is no confirmed standalone endpoint to stamp an invoice created without `stamp.send:
 true` afterward — see [known-issues.md](known-issues.md).
 
+## Gift items (obsequio)
+
+A line item with `price: 0` requires stating its real value and who bears the VAT:
+
+```php
+use Jonathan8312\Siigo\Enums\InvoiceTaxpayer;
+
+new InvoiceItem(
+    code: 'Item-1',
+    quantity: 2,
+    price: 0,
+    taxes: [new ItemTaxRef(id: 31779)],
+    taxBase: 1000,                          // required when price is 0
+    taxpayer: InvoiceTaxpayer::Company,     // or ::Customer — required when price is 0
+);
+```
+
 ## Creating many invoices: batch vs. one at a time
 
 Siigo has a real batch endpoint, `POST /v1/invoices/batch`, confirmed via Siigo's Apiary

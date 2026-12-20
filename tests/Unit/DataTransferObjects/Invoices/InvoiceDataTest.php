@@ -14,6 +14,7 @@ use Jonathan8312\Siigo\DataTransferObjects\Invoices\InvoicePayment;
 use Jonathan8312\Siigo\DataTransferObjects\Invoices\ItemTaxRef;
 use Jonathan8312\Siigo\DataTransferObjects\Invoices\MailCommand;
 use Jonathan8312\Siigo\DataTransferObjects\Invoices\StampCommand;
+use Jonathan8312\Siigo\Enums\InvoiceTaxpayer;
 use PHPUnit\Framework\TestCase;
 
 final class InvoiceDataTest extends TestCase
@@ -98,5 +99,36 @@ final class InvoiceDataTest extends TestCase
         $this->assertIsArray($array['items'][0]);
         $this->assertArrayNotHasKey('discount', $array['items'][0]);
         $this->assertArrayNotHasKey('taxes', $array['items'][0]);
+    }
+
+    public function test_gift_items_send_tax_base_and_taxpayer(): void
+    {
+        $item = new InvoiceItem(
+            code: '1',
+            description: 'Alquiler',
+            quantity: 2,
+            price: 0,
+            taxes: [new ItemTaxRef(31779)],
+            taxBase: 1000,
+            taxpayer: InvoiceTaxpayer::Company,
+        );
+
+        $this->assertSame([
+            'code' => '1',
+            'description' => 'Alquiler',
+            'quantity' => 2.0,
+            'price' => 0.0,
+            'taxes' => [['id' => 31779]],
+            'tax_base' => 1000.0,
+            'taxpayer' => 'Company',
+        ], $item->toArray());
+    }
+
+    public function test_a_priced_item_sends_neither_tax_base_nor_taxpayer(): void
+    {
+        $array = (new InvoiceItem(code: '1', quantity: 1, price: 50))->toArray();
+
+        $this->assertArrayNotHasKey('tax_base', $array);
+        $this->assertArrayNotHasKey('taxpayer', $array);
     }
 }
