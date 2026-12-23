@@ -16,6 +16,11 @@ use Jonathan8312\Siigo\Enums\CreditNoteTaxpayer;
  * `taxBase` and `taxpayer` are required together when `price` is `0`
  * — a gift/obsequio line — to state the item's real value for DIAN
  * purposes and who bears its VAT.
+ *
+ * `taxedPrice` is the unit price with taxes included, with at most 2
+ * decimals (Siigo rejects more with `invalid_amount`). When it is sent,
+ * Siigo uses it instead of `price` (still a required field) and works
+ * out the base and the tax itself.
  */
 final class CreditNoteItem
 {
@@ -32,6 +37,7 @@ final class CreditNoteItem
         public readonly array $taxes = [],
         public readonly ?float $taxBase = null,
         public readonly ?CreditNoteTaxpayer $taxpayer = null,
+        public readonly ?float $taxedPrice = null,
     ) {}
 
     /**
@@ -44,6 +50,7 @@ final class CreditNoteItem
             'description' => $this->description,
             'quantity' => $this->quantity,
             'price' => $this->price,
+            'taxed_price' => $this->taxedPrice,
             'discount' => $this->discount,
             'warehouse' => $this->warehouse,
             'taxes' => array_map(static fn (ItemTaxRef $tax): array => $tax->toArray(), $this->taxes),

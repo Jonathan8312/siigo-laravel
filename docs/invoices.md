@@ -94,9 +94,16 @@ new InvoiceItem(
 ```
 
 `taxedPrice` is optional and is omitted from the payload when `null`. It is documented by Siigo
-for invoice creation (`items.taxed_price`: "if sent, it replaces `items.price`"). Credit notes:
-Siigo's credit-note example also shows `taxed_price`, but its field table does not describe it,
-so `CreditNoteItem` does not expose it yet.
+for invoice creation (`items.taxed_price`: "if sent, it replaces `items.price`"). Credit notes
+accept it too — see [credit-notes.md](credit-notes.md#tax-included-unit-price-taxedprice).
+
+`taxedPrice` accepts **at most 2 decimals**: Siigo rejects more (e.g. `3333.333333`) with
+`invalid_amount`. Round it before sending and make the payment equal the sum of
+`round(quantity × taxedPrice, 2)` per line; the invoice total is exactly that. When the unit
+price does not divide evenly (e.g. 10000 over 3 units) the total cannot reach 10000.00 with three
+equal lines — charge 9999.99 or split it (`2 × 3333.33 + 1 × 3333.34`). Sending a `price` with many
+decimals instead makes Siigo truncate the total it computes, which is the usual source of
+one-cent `invalid_total_payments` errors. Verified against Siigo's sandbox.
 
 ## Creating many invoices: batch vs. one at a time
 

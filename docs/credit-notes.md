@@ -89,6 +89,26 @@ new CreditNoteItem(
 );
 ```
 
+## Tax-included unit price (`taxedPrice`)
+
+Same as for invoices (see [invoices.md](invoices.md#tax-included-unit-price-taxedprice)): send the
+unit price **with VAT included** as `taxedPrice` and let Siigo work out the base and the tax, so
+the credit note is computed exactly like the invoice it refers to.
+
+```php
+new CreditNoteItem(
+    code: 'Item-1',
+    quantity: 1,
+    price: 21291.43,        // still required by Siigo
+    taxedPrice: 22356.00,   // at most 2 decimals; Siigo uses it instead of `price`
+    taxes: [new ItemTaxRef(id: 31779)],
+);
+```
+
+`taxedPrice` accepts **at most 2 decimals**: Siigo rejects more (e.g. `3333.333333`) with
+`invalid_amount`. Round it before sending and make the payment equal the sum of
+`round(quantity × taxedPrice, 2)` per line. Verified against Siigo's sandbox.
+
 ## List, find, PDF
 
 ```php

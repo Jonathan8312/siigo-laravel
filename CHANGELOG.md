@@ -13,6 +13,11 @@ proyecto se adhiere a [Versionado Semántico](https://semver.org/lang/es/).
   impuestos incluidos), que se envía a Siigo como `taxed_price`. Cuando se envía,
   Siigo lo usa en lugar de `price` y calcula la base y el impuesto. `price` sigue
   siendo obligatorio.
+- `CreditNoteItem` admite el mismo parámetro opcional `taxedPrice`, de modo que la
+  nota crédito se calcula igual que la factura.
+- Documentado que `taxed_price` admite como máximo 2 decimales (Siigo rechaza más
+  con `invalid_amount`) y verificado contra el sandbox de Siigo: totales exactos
+  en facturas y notas crédito.
 
 ## [0.1.1] - 2026-12-20
 

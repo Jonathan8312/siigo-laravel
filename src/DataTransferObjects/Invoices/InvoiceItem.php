@@ -18,7 +18,8 @@ use Jonathan8312\Siigo\Enums\InvoiceTaxpayer;
  * — a gift/obsequio line — to state the item's real value for DIAN
  * purposes and who bears its VAT.
  *
- * `taxedPrice` is the unit price with taxes included. When it is sent,
+ * `taxedPrice` is the unit price with taxes included, with at most 2
+ * decimals (Siigo rejects more with `invalid_amount`). When it is sent,
  * Siigo uses it instead of `price` (still a required field) and works
  * out the base and the tax itself.
  */
