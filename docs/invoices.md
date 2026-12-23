@@ -76,6 +76,35 @@ new InvoiceItem(
 );
 ```
 
+## Tax-included unit price (`taxedPrice`)
+
+If your system stores prices **with VAT included**, send them as `taxedPrice` and let Siigo work
+out the base and the tax, instead of dividing by `1 + rate` yourself. Rounding a derived base
+can make Siigo's recomputed total differ from the amount you charged by a cent
+(`invalid_total_payments`).
+
+```php
+new InvoiceItem(
+    code: 'Item-1',
+    quantity: 2,
+    price: 21291.43,        // still required by Siigo
+    taxedPrice: 22356.00,   // unit price with taxes included; Siigo uses it instead of `price`
+    taxes: [new ItemTaxRef(id: 31779)],
+);
+```
+
+`taxedPrice` is optional and is omitted from the payload when `null`. It is documented by Siigo
+for invoice creation (`items.taxed_price`: "if sent, it replaces `items.price`"). Credit notes
+accept it too — see [credit-notes.md](credit-notes.md#tax-included-unit-price-taxedprice).
+
+`taxedPrice` accepts **at most 2 decimals**: Siigo rejects more (e.g. `3333.333333`) with
+`invalid_amount`. Round it before sending and make the payment equal the sum of
+`round(quantity × taxedPrice, 2)` per line; the invoice total is exactly that. When the unit
+price does not divide evenly (e.g. 10000 over 3 units) the total cannot reach 10000.00 with three
+equal lines — charge 9999.99 or split it (`2 × 3333.33 + 1 × 3333.34`). Sending a `price` with many
+decimals instead makes Siigo truncate the total it computes, which is the usual source of
+one-cent `invalid_total_payments` errors. Verified against Siigo's sandbox.
+
 ## Creating many invoices: batch vs. one at a time
 
 Siigo has a real batch endpoint, `POST /v1/invoices/batch`, confirmed via Siigo's Apiary

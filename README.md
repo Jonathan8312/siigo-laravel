@@ -120,6 +120,15 @@ Every resource is reached through `$siigo->{resource}()`, never through a hand-b
 — see each resource's own doc page below for its full request shape, since Siigo's payloads are
 too specific to summarize generically here.
 
+### Prices that already include VAT
+
+If your system stores prices **with VAT included**, pass them as `taxedPrice` (on `InvoiceItem`
+and `CreditNoteItem`) and let Siigo work out the base and the tax, instead of dividing by
+`1 + rate` yourself — rounding a derived base is the usual cause of one-cent
+`invalid_total_payments` errors. `taxedPrice` accepts at most 2 decimals. Details and examples
+in [docs/invoices.md](docs/invoices.md#tax-included-unit-price-taxedprice) and
+[docs/credit-notes.md](docs/credit-notes.md#tax-included-unit-price-taxedprice).
+
 ## Available resources
 
 | Resource | Accessor | Docs |
@@ -340,7 +349,8 @@ ahead of each.
 
 This package is intentionally **just an SDK**. It does not:
 
-- calculate or correct invoice totals, taxes, or any monetary value;
+- calculate or correct invoice totals, taxes, or any monetary value (Siigo does that — see
+  [`taxedPrice`](#prices-that-already-include-vat) to let it work from VAT-inclusive prices);
 - model your application's customers, orders, or products in a database;
 - persist Siigo's reference data anywhere beyond an optional cache (see [Caching](#caching));
 - retry non-idempotent operations automatically.
