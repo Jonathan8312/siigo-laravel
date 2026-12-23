@@ -5,6 +5,15 @@ Todos los cambios relevantes de este paquete se documentan en este archivo.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el
 proyecto se adhiere a [Versionado Semántico](https://semver.org/lang/es/).
 
+## [Sin publicar]
+
+### Añadido
+
+- `InvoiceItem` admite el parámetro opcional `taxedPrice` (precio unitario con
+  impuestos incluidos), que se envía a Siigo como `taxed_price`. Cuando se envía,
+  Siigo lo usa en lugar de `price` y calcula la base y el impuesto. `price` sigue
+  siendo obligatorio.
+
 ## [0.1.1] - 2026-12-20
 
 Versión de compatibilidad total con `0.1.0`: no requiere cambios en tu código.

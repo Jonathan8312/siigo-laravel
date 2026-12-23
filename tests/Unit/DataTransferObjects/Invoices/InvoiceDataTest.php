@@ -131,4 +131,12 @@ final class InvoiceDataTest extends TestCase
         $this->assertArrayNotHasKey('tax_base', $array);
         $this->assertArrayNotHasKey('taxpayer', $array);
     }
+
+    public function test_item_sends_the_tax_included_price_only_when_given(): void
+    {
+        $item = new InvoiceItem(code: '1', quantity: 2, price: 21291.428571, taxedPrice: 22356.0);
+
+        $this->assertSame(22356.0, $item->toArray()['taxed_price']);
+        $this->assertArrayNotHasKey('taxed_price', (new InvoiceItem(code: '1', quantity: 1, price: 50))->toArray());
+    }
 }
