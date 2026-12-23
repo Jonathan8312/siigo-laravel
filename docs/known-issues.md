@@ -200,6 +200,34 @@ sección de la misma doc dice "máximo 32 caracteres" para el concepto de idempo
 general. El SDK valida contra 30 (el límite documentado específicamente para el campo, y el
 mismo confirmado empíricamente para el header `Idempotency-Key` de la request singular).
 
+### `items.taxed_price` admite como máximo 2 decimales
+Confirmado contra sandbox real (2026-12-22): enviar `taxed_price: 3333.333333` responde
+`400 invalid_amount` ("The taxed_price amount is invalid"); con 2 decimales (`3333.33`) se acepta y
+el total devuelto es exactamente `quantity × taxed_price`, redondeado a 2 decimales por línea. La
+documentación de Siigo describe el campo ("si se envía, reemplaza `items.price`") pero no menciona
+el límite de decimales.
+
+**Cómo lo maneja el SDK**: `InvoiceItem::$taxedPrice` y `CreditNoteItem::$taxedPrice` se envían tal
+cual y no se validan en el cliente; es Siigo quien rechaza más de 2 decimales. Se documenta en
+`invoices.md` y `credit-notes.md` que hay que redondear antes de enviar y que el pago debe ser la
+suma de `round(quantity × taxedPrice, 2)` por línea.
+
+### El total calculado a partir de un `price` con muchos decimales se trunca, no se redondea
+Confirmado contra sandbox real (2026-12-22): una línea de 3 unidades con `price: 3333.333333`
+(sin `taxed_price`) y un pago de `10000.00` se rechaza con `400 invalid_total_payments` ("The total
+invoice calculated is 9999.99") con IVA 5 % y con IVA 0 %, pero se acepta con IVA 19 %. Es el origen
+típico de los desfases de un centavo al enviar un `price` derivado de dividir por `1 + tasa`.
+
+**Cómo lo maneja el SDK**: no corrige totales (ver "Scope" en el README). La salida recomendada es
+enviar el precio con impuestos como `taxedPrice` (máx. 2 decimales). Cuando el precio unitario no
+divide exacto, el total no puede llegar a 10000.00 con tres líneas iguales: cobrar 9999.99 o repartir
+en dos líneas (`2 × 3333.33 + 1 × 3333.34`).
+
+### `baseValue` de `items[].taxes[]` no viene en la respuesta
+Confirmado contra sandbox real (2026-12-22): la respuesta de `POST /v1/invoices` trae
+`items[].total` y, por impuesto, `percentage` y `value`, pero no la base. `InvoiceItemTax::$baseValue`
+llega `null`; la base se deriva como total menos impuesto.
+
 ## Credit Notes
 
 ### El catálogo de `reason` (motivo DIAN) es internamente inconsistente en la propia página
@@ -226,6 +254,15 @@ documentación de Siigo.
 
 **Cómo lo maneja el SDK**: `CreditNoteData::$invoice` se documenta y tipa según el
 comportamiento real (GUID de factura), no según la descripción textual incorrecta.
+
+### El ejemplo de la nota crédito incluye `taxed_price`, pero la tabla de campos no lo describe
+Confirmado contra sandbox real (2026-12-22): `POST /v1/credit-notes` acepta `items[].taxed_price`
+(tres casos: devolución parcial de 1×22356 con IVA 5 % → total 22356.00; 2×3333.33 → 6666.66), con el
+mismo límite de 2 decimales que las facturas. Esa cuenta de sandbox además exige `cost_center` en las
+notas crédito (`400 parameter_required`), por lo que conviene enviarlo.
+
+**Cómo lo maneja el SDK**: `CreditNoteItem::$taxedPrice` es opcional y se omite del payload cuando
+es `null`.
 
 ### `reason` se documenta como opcional para notas no electrónicas, pero el schema lo marca `Required` sin condición
 La misma tabla dice "Obligatorio para documentos electrónicos" para `reason`, pero el widget

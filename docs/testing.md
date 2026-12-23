@@ -51,5 +51,10 @@ expected format). Every staging test extends `Jonathan8312\Siigo\Tests\Staging\S
 which skips (never fails) automatically when that file is missing or incomplete, so cloning
 the repository without credentials still leaves `composer test` fully green.
 
+Run them with `composer test:staging`, and everything else with `composer test`. A bare
+`vendor/bin/phpunit` runs **all** suites, so once `.env.staging.local` exists it also hits the
+real sandbox — and running it repeatedly trips Siigo's rate limit (`429 requests_limit`), which
+makes the staging tests error without any real defect. Space out staging runs.
+
 Staging tests default to read-only (`GET`) requests. A test that performs a write must document
 and accept that side effect explicitly in its own docblock.

@@ -5,7 +5,11 @@ Todos los cambios relevantes de este paquete se documentan en este archivo.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el
 proyecto se adhiere a [Versionado Semántico](https://semver.org/lang/es/).
 
-## [Sin publicar]
+## [0.1.2] - 2026-12-23
+
+Versión de compatibilidad total con `0.1.1`: el parámetro nuevo es opcional y no
+requiere cambios en tu código. Actualiza con
+`composer update jonathan8312/siigo-laravel`.
 
 ### Añadido
 
@@ -18,6 +22,19 @@ proyecto se adhiere a [Versionado Semántico](https://semver.org/lang/es/).
 - Documentado que `taxed_price` admite como máximo 2 decimales (Siigo rechaza más
   con `invalid_amount`) y verificado contra el sandbox de Siigo: totales exactos
   en facturas y notas crédito.
+
+### Documentación
+
+- Ejemplo de `taxedPrice` en `docs/invoices.md` y `docs/credit-notes.md`: máximo 2
+  decimales, pago igual a la suma de `round(cantidad × taxedPrice, 2)` por línea y
+  reparto en dos líneas cuando el precio unitario no divide exacto (por ejemplo
+  10000 entre 3).
+- `docs/known-issues.md`: `taxed_price` rechaza más de 2 decimales
+  (`invalid_amount`); Siigo trunca el total calculado desde un `price` con muchos
+  decimales (origen típico de desfases de un centavo); el ejemplo de Siigo para
+  notas crédito incluye `taxed_price` aunque su tabla de campos no lo describe.
+- README: sección de precios con IVA incluido.
+- `docs/testing.md`: aviso de usar `composer test` y no `phpunit` a secas.
 
 ## [0.1.1] - 2026-12-20
 
@@ -49,5 +66,6 @@ Actualiza con `composer update jonathan8312/siigo-laravel`.
 Primera versión publicada: autenticación, facturas, notas crédito, clientes,
 productos, recibos de pago y catálogos con caché por compañía.
 
+[0.1.2]: https://github.com/Jonathan8312/siigo-laravel/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/Jonathan8312/siigo-laravel/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Jonathan8312/siigo-laravel/releases/tag/v0.1.0
