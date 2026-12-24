@@ -68,7 +68,7 @@ final class InvoiceData
             'stamp' => $this->stamp?->toArray(),
             'mail' => $this->mail?->toArray(),
             'global_discounts' => array_map(static fn (GlobalCharge $charge): array => $charge->toArray(), $this->globalDiscounts),
-            'retentions' => $this->retentions,
+            'retentions' => array_map(static fn (int $id): array => ['id' => $id], $this->retentions),
             'healthcare_company' => $this->healthcareCompany?->toArray(),
         ], static fn (mixed $value): bool => $value !== null && $value !== []);
     }
