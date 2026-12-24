@@ -152,7 +152,9 @@ final class CreditNotesStagingTest extends StagingTestCase
             $documentTypes,
             static fn (DocumentType $documentType): bool => $documentType->active
                 && $documentType->automaticNumber
-                && $documentType->electronicType === 'NoElectronic',
+                && $documentType->electronicType === 'NoElectronic'
+                // A cost-center invoice would make its credit note require one too.
+                && ! $documentType->costCenterMandatory,
         ));
         if ($candidates === []) {
             return null;
