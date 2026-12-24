@@ -13,6 +13,7 @@ use Jonathan8312\Siigo\Resources\Customers;
 use Jonathan8312\Siigo\Resources\Invoices;
 use Jonathan8312\Siigo\Resources\PaymentReceipts;
 use Jonathan8312\Siigo\Resources\Products;
+use Jonathan8312\Siigo\Resources\Vouchers;
 use Jonathan8312\Siigo\Support\CatalogCache;
 use SensitiveParameter;
 
@@ -98,6 +99,15 @@ final class Siigo
     public function paymentReceipts(): PaymentReceipts
     {
         return new PaymentReceipts($this->client);
+    }
+
+    /**
+     * Cash receipts from customers (recibos de caja): create, list, and
+     * find. See docs/vouchers.md.
+     */
+    public function vouchers(): Vouchers
+    {
+        return new Vouchers($this->client);
     }
 
     /**

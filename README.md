@@ -139,8 +139,9 @@ in [docs/invoices.md](docs/invoices.md#tax-included-unit-price-taxedprice) and
 | Invoices | `$siigo->invoices()` | [docs/invoices.md](docs/invoices.md) |
 | Credit Notes | `$siigo->creditNotes()` | [docs/credit-notes.md](docs/credit-notes.md) |
 | Payment Receipts | `$siigo->paymentReceipts()` | [docs/payment-receipts.md](docs/payment-receipts.md) |
+| Vouchers | `$siigo->vouchers()` | [docs/vouchers.md](docs/vouchers.md) |
 
-Remaining business resources — Purchases, Vouchers, Quotations, Journals, Reports, ... — are
+Remaining business resources — Purchases, Quotations, Journals, Reports, ... — are
 implemented phase by phase. See [Known limitations](#known-limitations) and
 [docs/research/siigo-api-co](docs/research/siigo-api-co) for what has already been investigated
 against the real Siigo API ahead of each future module.
@@ -203,6 +204,14 @@ against the real Siigo API ahead of each future module.
 
 No `PUT`, `DELETE`, or annul endpoint exists for this resource — confirmed against Siigo's own
 official SDK and documentation, see [docs/credit-notes.md](docs/credit-notes.md).
+
+**Vouchers** — `$siigo->vouchers()` — recibos de caja from customers:
+
+| Method | Description |
+|---|---|
+| `create(VoucherData $voucher, ?string $idempotencyKey = null)` | Register an invoice payment (with withholdings and discounts) or an advance. |
+| `all(...)` | List vouchers, filtered by name or date range. |
+| `find(string $id)` | Look up a voucher by GUID. |
 
 **Payment Receipts** — `$siigo->paymentReceipts()` — recibos de pago/egreso to suppliers:
 
@@ -340,7 +349,8 @@ response keys inconsistent with the rest of the API, a `page_size` query paramet
 honored, a `Partner-Id` format requirement confirmed only empirically, and more. Worth a read
 before filing an issue against unexpected sandbox behavior.
 
-Remaining business resources not yet implemented: Purchases, Vouchers, Quotations, Journals,
+Remaining business resources not yet implemented: Purchases, Quotations, Journals,
+Vouchers' `MiscIncome` type,
 Payment Receipts' `Detailed` variant not verified against sandbox, and Reports. See
 [docs/research/siigo-api-co](docs/research/siigo-api-co) for the investigation already done
 ahead of each.

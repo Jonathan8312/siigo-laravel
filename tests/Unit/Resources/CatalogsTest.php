@@ -47,6 +47,18 @@ final class CatalogsTest extends TestCase
         $this->assertSame('IVA', $taxes[0]->type);
     }
 
+    public function test_expenses_maps_a_flat_array_response(): void
+    {
+        $http = $this->fakeHttp(['https://api.siigo.test/v1/expenses*' => [
+            ['id' => 19100, 'name' => 'Ajuste al peso'],
+        ]]);
+
+        $expenses = $this->catalogs($http)->expenses();
+
+        $this->assertSame(19100, $expenses[0]->id);
+        $this->assertSame('Ajuste al peso', $expenses[0]->name);
+    }
+
     public function test_users_maps_the_paginated_envelope(): void
     {
         $http = $this->fakeHttp(['https://api.siigo.test/v1/users*' => [

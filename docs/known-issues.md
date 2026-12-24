@@ -372,3 +372,17 @@ real o un `page_size`/`page` insuficiente para ver el patrón completo.
 memoria sobre el resultado de `Customers::all(type: CustomerType::Supplier, ...)`, sin confiar
 en que el filtro del query ya hizo el trabajo — mismo patrón defensivo que
 `CreditNotesStagingTest` usa para tipos de documento.
+
+## Recibos de caja y retenciones
+
+Verificado contra sandbox el 2026-12-23:
+
+- `retentions` en facturas y notas crédito es una lista de objetos `{id}`. Enviar enteros
+  produce `400 invalid_type: retentions[0]`.
+- En `POST /v1/vouchers`, `items[].value` es el valor bruto y `payment.value` el neto de
+  retenciones y descuentos; si no cuadran, la respuesta es `400 invalid_array`.
+- `due.prefix` es el `name` de la factura sin el consecutivo, no su campo `prefix`.
+- El catálogo de descuentos es `/v1/expenses`; `/v1/expense`, como aparece en el `.apib`,
+  responde 404.
+- Los impuestos de la respuesta del recibo no traen `percentage` ni `value`.
+- A diferencia de `payment-receipts`, `payment-types?document_type=RC` sí funciona.

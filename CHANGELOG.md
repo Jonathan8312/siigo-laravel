@@ -5,6 +5,20 @@ Todos los cambios relevantes de este paquete se documentan en este archivo.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el
 proyecto se adhiere a [Versionado Semántico](https://semver.org/lang/es/).
 
+## [Sin publicar]
+
+### Añadido
+
+- `$siigo->vouchers()`: recibos de caja (`create`, `find`, `all`) para abonos a facturas, con
+  retenciones como ReteICA y descuentos, y para anticipos. Ver `docs/vouchers.md`.
+- `$siigo->catalogs()->expenses()`: conceptos de descuento para los recibos de caja.
+
+### Corregido
+
+- Las retenciones de facturas y notas crédito se envían como `[{"id": 1280}]`. Antes se enviaba
+  `[1280]` y Siigo rechazaba la petición con `invalid_type`. No requiere cambios en tu código:
+  `retentions` sigue siendo `list<int>`.
+
 ## [0.1.2] - 2026-12-23
 
 Versión de compatibilidad total con `0.1.1`: el parámetro nuevo es opcional y no

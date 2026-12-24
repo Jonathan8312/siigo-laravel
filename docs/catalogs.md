@@ -17,6 +17,7 @@ $catalogs = $siigo->catalogs();
 |---|---|---|
 | `accountGroups()` | `GET /v1/account-groups` | `list<AccountGroup>` |
 | `taxes()` | `GET /v1/taxes` | `list<Tax>` |
+| `expenses()` | `GET /v1/expenses` | `list<Expense>` |
 | `priceLists()` | `GET /v1/price-lists` | `list<PriceList>` |
 | `warehouses()` | `GET /v1/warehouses` | `list<Warehouse>` |
 | `users(page, pageSize)` | `GET /v1/users` | `PaginatedResponse<User>` |
@@ -60,10 +61,9 @@ from the response rather than assuming your request value was applied. See
 
 ## Not implemented here
 
-`fixed-assets`, `expenses`, and `misc-incomes` are documented catalogs but are out of scope
-for this phase — they are only relevant to journals and cash vouchers, which are not yet
-implemented. See `docs/research/siigo-api-co/01-catalogs.md` for what was investigated about
-them.
+`fixed-assets` and `misc-incomes` are documented catalogs but are not implemented: they are only
+relevant to journals and to `MiscIncome` vouchers. See
+`docs/research/siigo-api-co/01-catalogs.md` for what was investigated about them.
 
 ## Caching
 
