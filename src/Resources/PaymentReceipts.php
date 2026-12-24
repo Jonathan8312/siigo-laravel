@@ -9,6 +9,7 @@ use Jonathan8312\Siigo\DataTransferObjects\PaymentReceipts\PaymentReceipt;
 use Jonathan8312\Siigo\DataTransferObjects\PaymentReceipts\PaymentReceiptData;
 use Jonathan8312\Siigo\Http\Client;
 use Jonathan8312\Siigo\Http\PaginatedResponse;
+use Jonathan8312\Siigo\Support\PathSegment;
 
 /**
  * `/v1/payment-receipts` — payment receipts to suppliers (recibos de
@@ -34,14 +35,14 @@ final class PaymentReceipts
 
     public function find(string $id): PaymentReceipt
     {
-        $response = $this->client->get("v1/payment-receipts/{$id}");
+        $response = $this->client->get('v1/payment-receipts/'.PathSegment::from($id));
 
         return PaymentReceipt::fromArray($this->decode($response->json()));
     }
 
     public function update(string $id, PaymentReceiptData|DetailedPaymentReceiptData $paymentReceipt): PaymentReceipt
     {
-        $response = $this->client->put("v1/payment-receipts/{$id}", $paymentReceipt->toArray());
+        $response = $this->client->put('v1/payment-receipts/'.PathSegment::from($id), $paymentReceipt->toArray());
 
         return PaymentReceipt::fromArray($this->decode($response->json()));
     }
@@ -79,7 +80,7 @@ final class PaymentReceipts
      */
     public function delete(string $id): bool
     {
-        $response = $this->client->delete("v1/payment-receipts/{$id}");
+        $response = $this->client->delete('v1/payment-receipts/'.PathSegment::from($id));
         $json = $response->json();
 
         return ! is_array($json) || ($json['deleted'] ?? true) !== false;

@@ -15,6 +15,10 @@ proyecto se adhiere a [Versionado Semántico](https://semver.org/lang/es/).
 
 ### Corregido
 
+- Los identificadores que se pasan a `find`, `update`, `delete` y demás métodos se validan y
+  codifican antes de formar la URL. Un id vacío, `.`, `..` o que contenga `/`, `\`, `?`, `#` o
+  caracteres de control lanza `InvalidArgumentException` sin enviar la petición.
+- Los timeouts menores de un segundo ya no se truncan a `0` (sin límite).
 - Las retenciones de facturas y notas crédito se envían como `[{"id": 1280}]`. Antes se enviaba
   `[1280]` y Siigo rechazaba la petición con `invalid_type`. No requiere cambios en tu código:
   `retentions` sigue siendo `list<int>`.

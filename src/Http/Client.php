@@ -190,8 +190,8 @@ final class Client
             ->withHeaders(['Partner-Id' => $this->config->partnerId])
             ->acceptJson()
             ->asJson()
-            ->connectTimeout((int) $this->config->connectTimeout)
-            ->timeout((int) $this->config->timeout)
+            ->connectTimeout($this->config->connectTimeout)
+            ->timeout($this->config->timeout)
             ->withoutRedirecting();
 
         if ($idempotencyKey !== null) {

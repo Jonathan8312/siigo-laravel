@@ -10,6 +10,7 @@ use Jonathan8312\Siigo\Enums\CustomerType;
 use Jonathan8312\Siigo\Enums\PersonType;
 use Jonathan8312\Siigo\Http\Client;
 use Jonathan8312\Siigo\Http\PaginatedResponse;
+use Jonathan8312\Siigo\Support\PathSegment;
 
 /**
  * `/v1/customers` — create, list, find, update, and delete a company's
@@ -67,7 +68,7 @@ final class Customers
 
     public function find(string $id): Customer
     {
-        $response = $this->client->get("v1/customers/{$id}");
+        $response = $this->client->get('v1/customers/'.PathSegment::from($id));
 
         return Customer::fromArray($this->decode($response->json()));
     }
@@ -77,14 +78,14 @@ final class Customers
      */
     public function update(string $id, CustomerData $customer): Customer
     {
-        $response = $this->client->put("v1/customers/{$id}", $customer->toArray());
+        $response = $this->client->put('v1/customers/'.PathSegment::from($id), $customer->toArray());
 
         return Customer::fromArray($this->decode($response->json()));
     }
 
     public function delete(string $id): void
     {
-        $this->client->delete("v1/customers/{$id}");
+        $this->client->delete('v1/customers/'.PathSegment::from($id));
     }
 
     /**
