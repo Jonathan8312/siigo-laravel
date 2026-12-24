@@ -8,6 +8,7 @@ use Jonathan8312\Siigo\DataTransferObjects\Vouchers\Voucher;
 use Jonathan8312\Siigo\DataTransferObjects\Vouchers\VoucherData;
 use Jonathan8312\Siigo\Http\Client;
 use Jonathan8312\Siigo\Http\PaginatedResponse;
+use Jonathan8312\Siigo\Support\PathSegment;
 
 /**
  * `/v1/vouchers` — cash receipts from customers (recibos de caja).
@@ -27,7 +28,7 @@ final class Vouchers
 
     public function find(string $id): Voucher
     {
-        $response = $this->client->get("v1/vouchers/{$id}");
+        $response = $this->client->get('v1/vouchers/'.PathSegment::from($id));
 
         return Voucher::fromArray($this->decode($response->json()));
     }

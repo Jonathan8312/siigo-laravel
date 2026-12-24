@@ -13,6 +13,7 @@ use Jonathan8312\Siigo\DataTransferObjects\Invoices\InvoiceFile;
 use Jonathan8312\Siigo\DataTransferObjects\Invoices\MailStatus;
 use Jonathan8312\Siigo\Http\Client;
 use Jonathan8312\Siigo\Http\PaginatedResponse;
+use Jonathan8312\Siigo\Support\PathSegment;
 
 /**
  * `/v1/invoices` — sales invoices. See docs/research/siigo-api-co/04-invoices.md
@@ -71,7 +72,7 @@ final class Invoices
 
     public function find(string $id): Invoice
     {
-        $response = $this->client->get("v1/invoices/{$id}");
+        $response = $this->client->get('v1/invoices/'.PathSegment::from($id));
 
         return Invoice::fromArray($this->decode($response->json()));
     }
@@ -84,7 +85,7 @@ final class Invoices
      */
     public function update(string $id, InvoiceData $invoice): Invoice
     {
-        $response = $this->client->put("v1/invoices/{$id}", $invoice->toArray());
+        $response = $this->client->put('v1/invoices/'.PathSegment::from($id), $invoice->toArray());
 
         return Invoice::fromArray($this->decode($response->json()));
     }
@@ -133,7 +134,7 @@ final class Invoices
      */
     public function delete(string $id): bool
     {
-        $response = $this->client->delete("v1/invoices/{$id}");
+        $response = $this->client->delete('v1/invoices/'.PathSegment::from($id));
 
         return self::wasDeleted($response->json());
     }
@@ -145,7 +146,7 @@ final class Invoices
      */
     public function annul(string $id): bool
     {
-        $response = $this->client->post("v1/invoices/{$id}/annul");
+        $response = $this->client->post('v1/invoices/'.PathSegment::from($id).'/annul');
 
         return self::wasDeleted($response->json());
     }
@@ -157,7 +158,7 @@ final class Invoices
      */
     public function stampErrors(string $id): array
     {
-        $response = $this->client->get("v1/invoices/{$id}/stamp/errors");
+        $response = $this->client->get('v1/invoices/'.PathSegment::from($id).'/stamp/errors');
         $json = $response->json();
         $errors = is_array($json) && is_array($json['errors'] ?? null) ? $json['errors'] : [];
 
@@ -174,14 +175,14 @@ final class Invoices
 
     public function pdf(string $id): InvoiceFile
     {
-        $response = $this->client->get("v1/invoices/{$id}/pdf");
+        $response = $this->client->get('v1/invoices/'.PathSegment::from($id).'/pdf');
 
         return InvoiceFile::fromArray($this->decode($response->json()));
     }
 
     public function xml(string $id): InvoiceFile
     {
-        $response = $this->client->get("v1/invoices/{$id}/xml");
+        $response = $this->client->get('v1/invoices/'.PathSegment::from($id).'/xml');
 
         return InvoiceFile::fromArray($this->decode($response->json()));
     }
@@ -197,7 +198,7 @@ final class Invoices
             'copy_to' => $copyTo,
         ], static fn (mixed $value): bool => $value !== null);
 
-        $response = $this->client->post("v1/invoices/{$id}/mail", $body);
+        $response = $this->client->post('v1/invoices/'.PathSegment::from($id).'/mail', $body);
 
         return MailStatus::fromArray($this->decode($response->json()));
     }

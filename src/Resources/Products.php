@@ -9,6 +9,7 @@ use Jonathan8312\Siigo\DataTransferObjects\Products\ProductData;
 use Jonathan8312\Siigo\Enums\ProductType;
 use Jonathan8312\Siigo\Http\Client;
 use Jonathan8312\Siigo\Http\PaginatedResponse;
+use Jonathan8312\Siigo\Support\PathSegment;
 
 /**
  * `/v1/products` — create, list, find, update, and delete a company's
@@ -27,7 +28,7 @@ final class Products
 
     public function find(string $id): Product
     {
-        $response = $this->client->get("v1/products/{$id}");
+        $response = $this->client->get('v1/products/'.PathSegment::from($id));
 
         return Product::fromArray($this->decode($response->json()));
     }
@@ -41,7 +42,7 @@ final class Products
      */
     public function update(string $id, ProductData $product): Product
     {
-        $response = $this->client->put("v1/products/{$id}", $product->toArray());
+        $response = $this->client->put('v1/products/'.PathSegment::from($id), $product->toArray());
 
         return Product::fromArray($this->decode($response->json()));
     }
@@ -96,7 +97,7 @@ final class Products
      */
     public function delete(string $id): bool
     {
-        $response = $this->client->delete("v1/products/{$id}");
+        $response = $this->client->delete('v1/products/'.PathSegment::from($id));
         $json = $response->json();
 
         return ! is_array($json) || ($json['deleted'] ?? true) !== false;

@@ -86,8 +86,8 @@ final class AuthenticationManager
                 ->baseUrl(rtrim($this->config->baseUrl, '/'))
                 ->acceptJson()
                 ->asJson()
-                ->connectTimeout((int) $this->config->connectTimeout)
-                ->timeout((int) $this->config->timeout)
+                ->connectTimeout($this->config->connectTimeout)
+                ->timeout($this->config->timeout)
                 ->withoutRedirecting()
                 ->post('auth', [
                     'username' => $this->credentials->username(),

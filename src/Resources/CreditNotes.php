@@ -9,6 +9,7 @@ use Jonathan8312\Siigo\DataTransferObjects\CreditNotes\CreditNoteData;
 use Jonathan8312\Siigo\DataTransferObjects\CreditNotes\CreditNoteFile;
 use Jonathan8312\Siigo\Http\Client;
 use Jonathan8312\Siigo\Http\PaginatedResponse;
+use Jonathan8312\Siigo\Support\PathSegment;
 
 /**
  * `/v1/credit-notes` — credit notes. See
@@ -35,7 +36,7 @@ final class CreditNotes
 
     public function find(string $id): CreditNote
     {
-        $response = $this->client->get("v1/credit-notes/{$id}");
+        $response = $this->client->get('v1/credit-notes/'.PathSegment::from($id));
 
         return CreditNote::fromArray($this->decode($response->json()));
     }
@@ -73,7 +74,7 @@ final class CreditNotes
 
     public function pdf(string $id): CreditNoteFile
     {
-        $response = $this->client->get("v1/credit-notes/{$id}/pdf");
+        $response = $this->client->get('v1/credit-notes/'.PathSegment::from($id).'/pdf');
 
         return CreditNoteFile::fromArray($this->decode($response->json()));
     }
