@@ -368,11 +368,30 @@ This package is intentionally **just an SDK**. It does not:
 Your application remains responsible for its own domain logic; this package is responsible for
 communicating correctly and safely with Siigo.
 
+## Integraciones
+
+| Paquete o servicio | URL oficial | Licencia |
+|---|---|---|
+| Siigo API (servicio externo) | https://developers.siigo.com/docs/siigoapi/ | Condiciones de Siigo |
+| `illuminate/contracts`, `illuminate/support`, `illuminate/http` | https://github.com/laravel/framework | MIT |
+| `ext-json` | https://www.php.net/manual/es/book.json.php | PHP License |
+
+Solo para desarrollo:
+
+| Paquete | URL oficial | Licencia |
+|---|---|---|
+| `orchestra/testbench` | https://github.com/orchestral/testbench | MIT |
+| `phpunit/phpunit` | https://github.com/sebastianbergmann/phpunit | BSD-3-Clause |
+| `phpstan/phpstan` | https://github.com/phpstan/phpstan | MIT |
+| `larastan/larastan` | https://github.com/larastan/larastan | MIT |
+| `laravel/pint` | https://github.com/laravel/pint | MIT |
+| `vlucas/phpdotenv` | https://github.com/vlucas/phpdotenv | BSD-3-Clause |
+
 ## Changelog
 
 Notable changes for each release are listed in [CHANGELOG.md](CHANGELOG.md). The package follows
 [Semantic Versioning](https://semver.org/); while it is on `0.x`, a minor bump (`0.1` → `0.2`)
-may contain breaking changes, so pin your constraint accordingly (for example `^0.1`).
+may contain breaking changes, so pin your constraint accordingly (for example `^0.2`).
 
 ## Contributing
 

@@ -17,6 +17,55 @@ use Jonathan8312\Siigo\Siigo;
 $siigo = app(Siigo::class);
 ```
 
+## Qué necesitas antes de crear un recibo
+
+| Necesitas | Dónde se obtiene |
+|---|---|
+| Credenciales de la empresa | `SIIGO_USERNAME` y `SIIGO_ACCESS_KEY`, o `withCredentials()`. Ver [authentication.md](authentication.md). |
+| ID del tipo de recibo | `catalogs()->documentTypes('RC')` |
+| ID de la forma de pago | `catalogs()->paymentTypes('RC')` |
+| Cliente activo en Siigo | `customers()`. Ver [customers.md](customers.md). |
+| Factura con saldo (solo abonos) | `invoices()`: su `name`, `number` y `balance`. |
+| ID del impuesto (solo si hay retención al pagar) | `catalogs()->taxes()` |
+| ID del descuento (solo si hay descuento) | `catalogs()->expenses()` |
+| Centro de costo (solo si el tipo de recibo lo exige) | `catalogs()->costCenters()` |
+
+**Los IDs son propios de cada cuenta de Siigo.** No los dejes fijos en el código: consúltalos con
+las credenciales de cada empresa y guarda los que cada una elija. Los números de los ejemplos
+son ilustrativos.
+
+## Parámetros
+
+### `VoucherData`
+
+| Parámetro | Tipo | ¿Obligatorio? | Notas |
+|---|---|---|---|
+| `document` | `DocumentRef` | Sí | ID del tipo de recibo. |
+| `date` | `string` | Sí | Formato `yyyy-MM-dd`. |
+| `type` | `VoucherType` | Sí | `DebtPayment` (abono) o `AdvancePayment` (anticipo). |
+| `customer` | `CustomerRef` | Sí | `identification` y, opcional, `branchOffice` (por defecto `0`). |
+| `payment` | `Payment` | Sí | `id` de la forma de pago y `value` recibido (máximo 2 decimales). |
+| `items` | `list<VoucherItem>` | Solo en `DebtPayment` | No se envían en anticipos. |
+| `number` | `int` | Según la cuenta | Si el tipo de recibo tiene `automaticNumber` en `false`. |
+| `costCenter` | `int` | Según la cuenta | Si el tipo de recibo tiene `costCenterMandatory` en `true`. |
+| `currency` | `Currency` | No | Solo moneda extranjera: `code` y `exchangeRate`. |
+| `observations` | `string` | No | |
+
+### `VoucherItem`
+
+| Parámetro | Tipo | ¿Obligatorio? | Notas |
+|---|---|---|---|
+| `due` | `Due` | Sí | `prefix`, `consecutive` y `quote` obligatorios; `date` opcional. |
+| `value` | `float` | Sí | Valor bruto que se abona. |
+| `taxes` | `list<VoucherTax>` | No | Cada uno con `id` y `base`. |
+| `discounts` | `list<VoucherDiscount>` | No | Cada uno con `id` y `value`. |
+
+`create()` admite además `idempotencyKey`: opcional, de 1 a 30 caracteres alfanuméricos. Úsalo
+para que un reintento no duplique el recibo.
+
+El SDK no comprueba estas reglas de negocio antes de enviar; si falta un dato, Siigo responde
+con un error que llega como `ValidationException`.
+
 ## Las tres cifras de un pago
 
 | Campo | Qué es |

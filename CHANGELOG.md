@@ -7,6 +7,14 @@ proyecto se adhiere a [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+## [0.2.0] - 2026-12-23
+
+Actualiza con `composer require jonathan8312/siigo-laravel:^0.2`. Incluye correcciones de
+seguridad: se recomienda actualizar a quien use cualquier versión `0.1.x`.
+
+**Cambio de comportamiento:** un identificador no válido ahora lanza `InvalidArgumentException`.
+Los identificadores que entrega Siigo no se ven afectados.
+
 ### Añadido
 
 - `$siigo->vouchers()`: recibos de caja (`create`, `find`, `all`) para abonos a facturas, con
@@ -15,13 +23,16 @@ proyecto se adhiere a [Versionado Semántico](https://semver.org/lang/es/).
 
 ### Corregido
 
-- Los identificadores que se pasan a `find`, `update`, `delete` y demás métodos se validan y
-  codifican antes de formar la URL. Un id vacío, `.`, `..` o que contenga `/`, `\`, `?`, `#` o
-  caracteres de control lanza `InvalidArgumentException` sin enviar la petición.
 - Los timeouts menores de un segundo ya no se truncan a `0` (sin límite).
 - Las retenciones de facturas y notas crédito se envían como `[{"id": 1280}]`. Antes se enviaba
   `[1280]` y Siigo rechazaba la petición con `invalid_type`. No requiere cambios en tu código:
   `retentions` sigue siendo `list<int>`.
+
+### Seguridad
+
+- Los identificadores que se pasan a `find`, `update`, `delete` y demás métodos se validan y
+  codifican antes de formar la URL. Un id vacío, `.`, `..` o que contenga `/`, `\`, `?`, `#` o
+  caracteres de control lanza `InvalidArgumentException` sin enviar la petición.
 
 ## [0.1.2] - 2026-12-23
 
