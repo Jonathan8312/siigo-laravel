@@ -57,7 +57,7 @@ final class CreditNoteDataTest extends TestCase
             'reason' => 1,
             'cost_center' => 235,
             'currency' => ['code' => 'USD', 'exchange_rate' => 3825.03],
-            'retentions' => [13156],
+            'retentions' => [['id' => 13156]],
             'advance_payment' => 33.3,
             'observations' => 'This is an observation',
             'items' => [[

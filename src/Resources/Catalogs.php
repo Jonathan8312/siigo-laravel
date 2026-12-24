@@ -8,6 +8,7 @@ use Jonathan8312\Siigo\Auth\AuthenticationManager;
 use Jonathan8312\Siigo\DataTransferObjects\Catalogs\AccountGroup;
 use Jonathan8312\Siigo\DataTransferObjects\Catalogs\CostCenter;
 use Jonathan8312\Siigo\DataTransferObjects\Catalogs\DocumentType;
+use Jonathan8312\Siigo\DataTransferObjects\Catalogs\Expense;
 use Jonathan8312\Siigo\DataTransferObjects\Catalogs\PaymentType;
 use Jonathan8312\Siigo\DataTransferObjects\Catalogs\PriceList;
 use Jonathan8312\Siigo\DataTransferObjects\Catalogs\Tax;
@@ -59,6 +60,16 @@ final class Catalogs
     public function taxes(): array
     {
         return $this->remember('taxes', fn (): array => $this->list('v1/taxes', Tax::fromArray(...)));
+    }
+
+    /**
+     * Discount concepts for voucher items.
+     *
+     * @return list<Expense>
+     */
+    public function expenses(): array
+    {
+        return $this->remember('expenses', fn (): array => $this->list('v1/expenses', Expense::fromArray(...)));
     }
 
     /**

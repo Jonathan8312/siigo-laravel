@@ -71,7 +71,7 @@ final class CreditNoteData
             'reason' => $this->reason instanceof CreditNoteReason ? $this->reason->value : $this->reason,
             'cost_center' => $this->costCenter,
             'currency' => $this->currency?->toArray(),
-            'retentions' => $this->retentions,
+            'retentions' => array_map(static fn (int $id): array => ['id' => $id], $this->retentions),
             'advance_payment' => $this->advancePayment,
             'observations' => $this->observations,
             'items' => array_map(static fn (CreditNoteItem $item): array => $item->toArray(), $this->items),

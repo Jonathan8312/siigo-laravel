@@ -139,4 +139,19 @@ final class InvoiceDataTest extends TestCase
         $this->assertSame(22356.0, $item->toArray()['taxed_price']);
         $this->assertArrayNotHasKey('taxed_price', (new InvoiceItem(code: '1', quantity: 1, price: 50))->toArray());
     }
+
+    public function test_retentions_are_sent_as_objects(): void
+    {
+        $invoice = new InvoiceData(
+            document: new DocumentRef(22),
+            date: '2021-10-15',
+            customer: new CustomerRef('13832081'),
+            seller: 629,
+            items: [new InvoiceItem(code: 'Item-1', quantity: 1, price: 10)],
+            payments: [new InvoicePayment(5636, 10)],
+            retentions: [13156, 1280],
+        );
+
+        $this->assertSame([['id' => 13156], ['id' => 1280]], $invoice->toArray()['retentions']);
+    }
 }
