@@ -11,6 +11,7 @@ use Illuminate\Http\Client\Factory as HttpFactory;
 use Jonathan8312\Siigo\Auth\AuthCredentials;
 use Jonathan8312\Siigo\Auth\AuthenticationManager;
 use Jonathan8312\Siigo\Auth\CacheTokenRepository;
+use Jonathan8312\Siigo\DataTransferObjects\Catalogs\PaymentType;
 use Jonathan8312\Siigo\DataTransferObjects\PaymentReceipts\DocumentRef;
 use Jonathan8312\Siigo\DataTransferObjects\PaymentReceipts\Payment;
 use Jonathan8312\Siigo\DataTransferObjects\PaymentReceipts\PaymentReceiptData;
@@ -70,9 +71,14 @@ final class PaymentReceiptsStagingTest extends StagingTestCase
             $this->markTestSkipped('Sandbox account has no active, automatically-numbered RP document type.');
         }
 
-        $paymentTypes = $catalogs->paymentTypes('FC');
+        // Siigo rejects credit payment methods (`dueDate`) on a receipt
+        // with `invalid_payment`, so only immediate ones are usable.
+        $paymentTypes = array_values(array_filter(
+            $catalogs->paymentTypes('FC'),
+            static fn (PaymentType $paymentType): bool => $paymentType->active && ! $paymentType->dueDate,
+        ));
         if ($paymentTypes === []) {
-            $this->markTestSkipped('Sandbox account has no FC-scoped payment types configured.');
+            $this->markTestSkipped('Sandbox account has no immediate FC payment types configured.');
         }
 
         $created = $paymentReceipts->create(new PaymentReceiptData(
